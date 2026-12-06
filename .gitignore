@@ -1,0 +1,13 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 本机配置与凭据（绝不提交）
+settings.json
+*.local.json
+.env
+
+# 本机备份与临时文件
+.backup/
+*.tmp
+*.bak-*

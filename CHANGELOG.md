@@ -1,0 +1,46 @@
+# 更新记录
+
+## 2.0.0（2026-12-06，首个公开发布版）
+
+弧梦鱼人插件 V2.0，针对伪人插件（`dsh-douyin-browser-local`）的专项优化配套插件，非官方出品。
+感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源项目 [dsh-douyin-agent](https://github.com/LockyBee/dsh-douyin-agent)。
+
+- 兼容伪人插件 1.5.0：`video-limits-v2`、`needs_user`、`lastSwitchDiagnostic`、`video-usage.json`。
+- 人格与记忆契约：只读人格卡；按固定字段读写共用 `shared.sqlite`，去重/脱敏/事务。
+- 运行看门狗 13 项：时段、调度、锁、观看暂停、换片诊断、播放账本、token 盲区、兴趣停更、日报、记忆库。
+- QQ 官方 QQbot 通道：AppID/AppSecret、WebSocket 网关、C2C/群 @ 被动回复、许可名单、静默时段、每日预算、去重。
+- 兼容 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇。
+- 发布工具：升级兼容检查、升级后验收、QQ 离线自检、发布前自检、确定性打包。
+- 8 个工具：`persona_status / persona_recall / persona_remember / persona_health / qqbot_status / qqbot_allow / qqbot_control / persona_config`。
+- 不修改伪人插件任何文件；不读浏览器登录资料与私信正文。
+
+## 0.1.1（2026-12-06，内部迭代版）
+
+对齐伪人插件官方 1.5.0 的实际行为，升级后不再「看不懂新状态」。
+
+- 看门狗从 10 项扩到 13 项：
+  - `watch-needs-user`：识别 1.5.0 的 `needs_user`（需人工验证/处理），区分 `verify` 与其它暂停原因。
+  - `watch-switch`：读取 `lastSwitchDiagnostic`，认出「直播卡片换片未确认」并给对应建议，不再当成普通失败。
+  - `usage-video-ledger`：读取 1.5.0 新增的 `video-usage.json` 真实播放时长账本（今日秒数/天数/活跃租约）。
+- `watch-state` 采集扩展：`phase`、`lastErrorCode`、`recovery`、`switchFailure`（tool/stage/reasonCode/候选数/歧义）。
+- 调度统计兼容 1.5.0 的 `acknowledged` 回执状态。
+- `persona_health` 统计行增加「观看状态 + 今日播放秒数」。
+- `verify-douyin-1.5.0.mjs` 升级后验收同步扩展：needs_user、换片诊断、真实播放账本三项。
+- 兼容旧版：1.4.x 没有这些文件/字段时自动降级为不提示或提醒，不会报错。
+
+## 0.1.0（2026-12-06）
+
+首个内部版本，供发布前验证。
+
+- 人格层：只读伪人插件共用人格卡；读人格学习状态只输出摘要；QQ/DSH 提示词拼装。
+- 记忆契约：`shared.sqlite` 契约读写（召回/写入/摘要/健康检查），去重、脱敏、原子事务；兼容 `origin` 枚举。
+- 兼容层：XINHU 数字中枢 facts 刷新、互通桥同名库互不冲突、小镇摘要读取规则。
+- 运行看门狗：调度失败、锁残留、额度盲区、兴趣停更、日报缺失、时段超限（1.5.0 上限 16）检查。
+- QQ 官方 QQbot 通道：AppID/AppSecret → access_token、WebSocket 网关、C2C/群 @、被动回复、许可名单、静默时段、每日预算、去重；`qqbot.apiBase` 可配（默认生产域名，可切沙箱域名）。
+- 升级工具：`check-douyin-upgrade.mjs`（`--proposal` 只出提议、`--apply` 先备份再合并时段）、`verify-douyin-1.5.0.mjs`（升级后只读验收）。
+- 自检与发布：`qqbot-selftest.mjs`（QQ 通道离线自检，不联网）、`preflight.mjs`（语法+单测+打包+zip 校验一键跑）。
+- 打包可复现：自带确定性 ZIP 写入器（`scripts/zip.mjs`），不依赖 tar / PowerShell，同一份源码多次打包得到同一个 SHA256。
+- `persona_status` 新增兼容面探测：中枢可达性/是否共用同一记忆库、互通桥/小镇/伪人插件安装版本。
+- 看门狗提醒可选注入系统提示（`ops.attachHealthNote`，默认关）。
+- 工具：`persona_status / persona_recall / persona_remember / persona_health / qqbot_status / qqbot_allow / qqbot_control / persona_config`。
+- 不修改伪人插件文件；不读浏览器登录资料与私信正文。

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "memoryDbPath": "",
+  "personaCardPath": "",
+  "douyinRuntimeFile": "",
+  "hubUrl": "http://127.0.0.1:4787",
+  "hubFactsRefresh": true,
+  "attachPromptContext": false,
+  "persona": {
+    "digestMaxChars": 1800,
+    "chatMaxChars": 2400
+  },
+  "ops": {
+    "enabled": true,
+    "intervalMinutes": 30,
+    "attachHealthNote": false,
+    "failureAlertThreshold": 2
+  },
+  "qqbot": {
+    "enabled": false,
+    "autoStart": false,
+    "appId": "",
+    "appSecret": "",
+    "appSecretEnv": "QQBOT_APP_SECRET",
+    "sandbox": true,
+    "apiBase": "https://api.sgroup.qq.com",
+    "allowlist": {
+      "users": [],
+      "groups": []
+    },
+    "pendingLimit": 50,
+    "quietStart": 23,
+    "quietEnd": 8,
+    "dailyReplyBudget": 200,
+    "minReplyIntervalMs": 2500,
+    "maxReplyChars": 600,
+    "maxHistoryPerContact": 30,
+    "shareToSharedMemory": false,
+    "model": {
+      "provider": "",
+      "model": ""
+    }
+  }
+}

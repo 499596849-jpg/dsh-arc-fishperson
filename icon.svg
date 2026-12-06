@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="弧梦鱼人插件 V2.0">
+  <rect width="128" height="128" rx="28" fill="#0f1b2b"/>
+  <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#2f6fd0" stroke-width="2" opacity="0.55"/>
+  <path d="M28 66c10-15 27-22 44-18 8 2 14 7 18 13 4-1 8-3 11-6 1 8-2 15-8 20 5 4 8 10 8 16-5-3-10-4-15-3-5 7-13 12-22 13-17 2-32-6-40-19 5-5 8-10 9-16-2 0-4 0-5 0z" fill="#4a90d9"/>
+  <circle cx="46" cy="63" r="4" fill="#0f1b2b"/>
+  <path d="M30 66c-6 4-11 4-17 2 3 7 9 11 16 12z" fill="#7fc4ff"/>
+  <g fill="#9ad1ff">
+    <circle cx="92" cy="40" r="3"/>
+    <circle cx="106" cy="52" r="2.5"/>
+    <circle cx="100" cy="78" r="3"/>
+  </g>
+  <path d="M92 40l14 12M100 78l-8-13" stroke="#9ad1ff" stroke-width="1.2" opacity="0.7"/>
+</svg>
