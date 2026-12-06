@@ -1,6 +1,6 @@
 # 发布与维护指南
 
-弧梦鱼人插件 V2.0 按 DSH Host-only bundle 打包。发布动作分四步。
+弧梦大肥鱼通用聊天插件 V2.0 按 DSH Host-only bundle 打包。发布动作分四步。
 
 ## 1. 自检
 
