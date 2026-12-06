@@ -31,7 +31,7 @@ import { formatError, dateInShanghai, exists, readJson } from './lib/util.mjs'
 
 export const inject = ['tools']
 
-const PLUGIN_VERSION = '2.0.0'
+const PLUGIN_VERSION = '2.0.1'
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 
 const state = {
@@ -199,7 +199,7 @@ async function personaStatus() {
         : { error: summary.error },
     },
     memory: memory.ok
-      ? { entries: memory.entries, byKind: memory.byKind, latestUpdatedAt: memory.latestUpdatedAt, qqSyncState: memory.qqSyncState }
+      ? { entries: memory.entries, byKind: memory.byKind, bySource: memory.bySource, latestUpdatedAt: memory.latestUpdatedAt, qqSyncState: memory.qqSyncState }
       : { error: memory.error },
     ops: { status: health.status, summary: healthText, generatedAt: health.generatedAt },
     qqbot: state.channel ? state.channel.status() : { running: false, enabled: state.config.qqbot.enabled, pendingCount: 0, lastError: state.qqError },

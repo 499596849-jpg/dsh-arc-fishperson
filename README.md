@@ -135,7 +135,7 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
         │        │                                                   │
         │        ├── XINHU 数字中枢 :4787（写后刷新 facts）           │
         │        ├── 弧梦互通桥（同一份 shared.sqlite，命名空间不撞）  │
-        │        └── 弧梦小镇（读同一份记忆摘要；写入用独立 kind）     │
+        │        └── 弧梦小镇（同一份库；日记写回 town-diary）         │
         └────────────────────────────────────────────────────────────┘
 ```
 
@@ -143,6 +143,21 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
 - **不接管**抖音观看/私信/评论业务；那些仍由伪人插件自己跑。
 - 兼容伪人插件 **1.4.4 及以上**；已按 **1.5.0** 对齐：`video-limits-v2`（16 时段上限、每日分钟/请求）、`needs_user` 暂停、`lastSwitchDiagnostic` 换片诊断、`video-usage.json` 真实播放账本都会读并解释。
 - 记忆契约与命名空间见 [docs/MEMORY-CONTRACT.md](docs/MEMORY-CONTRACT.md)。
+
+### 记忆互通（QQ / 抖音 / 小镇 / 桥）
+
+所有来源写同一份 `shared.sqlite`，弧梦互通桥 `bridge_recall` 与本插件 `persona_recall` 按同一规则召回：
+
+| 来源 | 写入 | 互通方式 |
+| --- | --- | --- |
+| 抖音（伪人插件） | `origin=video`、`kind=video*` | 本插件 recall 可读；摘要层排除（观察太吵） |
+| 本插件 | `persona-note` / `qq-note` / 日记等 | 桥、小镇可读；`origin=qq` 的 QQ 摘要默认由 `includeQQ` 控制 |
+| 弧梦互通桥 | `kind=note`、`source=dsh-bridge` | 本插件与小镇摘要可读 |
+| 弧梦小镇 | `kind=town-diary`、`source=arc-town` | 桥、本插件、抖音可读；小镇自身不回灌 |
+
+- QQ 闲聊摘要写 `origin=qq` + `privacy=qq-private`：桥/本插件用 `includeQQ=true` 显式召回，摘要层默认隐藏。
+- 抖音侧是否读 QQ 记忆，取决于伪人插件自己的「QQ 跨应用共享」开关（它自己的隐私策略）。
+- `persona_status` 的 `memory.bySource` 会显示各来源条数，可直接核对是不是同一份库。
 
 ## 数据与隐私
 

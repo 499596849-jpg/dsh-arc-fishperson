@@ -1,5 +1,17 @@
 # 更新记录
 
+## 2.0.1（2026-12-06）
+
+打通三端记忆互通（QQ / 抖音 / 弧梦小镇），全部走同一份 `shared.sqlite` 与弧梦互通桥。
+
+- 新增记忆来源统计：`persona_status` 的 `memory.bySource` 直接显示伪人插件（抖音）、
+  互通桥（`dsh-bridge`）、小镇（`arc-town`）、本插件（`xinhu-persona`）各写了多少条，证明是同一份库。
+- 本插件 `persona_recall` 能召回：抖音观察、小镇日记（`town-diary`）、桥写的 `note`、
+  其它插件写的 `persona-note`；QQ 摘要默认只藏 `origin=qq`，用 `includeQQ` 可显式召回。
+- 小镇侧同步修复（本地 arc-town 插件）：日记真正写回共用库（不再隔离），摘要可读 QQ 摘要与桥 note，
+  视频观察与小镇自身回灌仍排除。
+- 隐私边界不变：摘要层按 `privacy` 过滤，`qq-private` 不进人格摘要；QQ 是否跨端可读由各端开关控制。
+
 ## 2.0.0（2026-12-06，首个公开发布版）
 
 弧梦鱼人插件 V2.0，针对伪人插件（`dsh-douyin-browser-local`）的专项优化配套插件，非官方出品。

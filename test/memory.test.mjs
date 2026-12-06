@@ -222,6 +222,7 @@ test('remember：写入、重复去重、统计与召回字段', (t) => {
   assert.equal(info.entries, 1)
   assert.deepEqual(info.byKind, [{ kind: 'preference', count: 1 }])
   assert.deepEqual(info.byOrigin, [{ origin: 'video', count: 1 }])
+  assert.deepEqual(info.bySource, [{ source: 'xinhu-persona', count: 1 }])
   assert.equal(typeof info.latestUpdatedAt, 'number')
 
   const found = recall({ dbPath: file })
@@ -453,6 +454,8 @@ test('memoryHealth：紧凑子集与失败降级', (t) => {
   assert.equal(typeof health.latestUpdatedAt, 'number')
   assert.ok(Array.isArray(health.byKind))
   assert.equal(health.byKind[0].kind, 'persona-note')
+  assert.ok(Array.isArray(health.bySource))
+  assert.equal(health.bySource[0].source, 'xinhu-persona')
   assert.equal(health.qqSyncState, 0)
   assert.equal('error' in health, false)
 
