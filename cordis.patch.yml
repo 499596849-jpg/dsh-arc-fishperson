@@ -1,4 +1,4 @@
-# 弧梦鱼人插件 V2.0 —— DSH bundle patch
+# 弧梦大肥鱼通用聊天插件 V2.0 —— DSH bundle patch
 #
 # 只挂一个 Host 插件：人格/记忆契约 + 运行看门狗 + QQ 官方 QQbot 通道。
 # 所有用户配置在 %DSH_HOME%/xinhu-persona/settings.json，升级插件包不会覆盖。
