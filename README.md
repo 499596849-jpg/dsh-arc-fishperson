@@ -1,4 +1,4 @@
-# 弧梦鱼人插件 V2.0 · dsh-arc-fishperson
+# 弧梦大肥鱼通用聊天插件 V2.0 · dsh-arc-fishperson
 
 > 这是针对 **伪人插件**（[`dsh-douyin-browser-local`](https://github.com/LockyBee/dsh-douyin-agent)，大肥鱼抖音助手）的
 > **专项优化配套插件**，不是官方出品。感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源工作。
@@ -42,7 +42,7 @@
 
 1. 解压 `dsh-arc-fishperson-2.0.2.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
-3. 刷新/重启 DSH，插件页出现「弧梦鱼人插件 V2.0」。
+3. 刷新/重启 DSH，插件页出现「弧梦大肥鱼通用聊天插件 V2.0」。
 
 Windows 和 Linux 的安装方式相同；路径直接用你系统里的绝对路径（Linux 形如 `/home/you/...`）。
 
@@ -138,7 +138,7 @@ export QQBOT_APP_SECRET='<你的 AppSecret>'
         │  伪人插件 1.5.x  ── 人格卡 / 人格状态 / 共用 shared.sqlite │
         │        │                                                  │
         │        ▼                                                  │
-        │  弧梦鱼人插件（本插件）                                    │
+        │  弧梦大肥鱼通用聊天插件（本插件）                                    │
         │   ├─ 人格/记忆契约（读写、去重、脱敏）                      │
         │   ├─ 运行看门狗（读 state 文件）                            │
         │   └─ QQ 官方 QQbot 通道（openapi + 网关）                   │
@@ -257,5 +257,5 @@ node scripts/pack.mjs
 - v2.0.3：伪人插件版本兼容与升级支持（版本探测、`douyin-version` 看门狗、`douyin-compat.mjs` 通用报告、升级流程文档）。
 - v2.0.2：跨平台（Windows / Linux），移除 `os: win32` 限制，文档分平台说明；功能与 2.0.1 相同。
 - v2.0.1：打通 QQ / 抖音 / 小镇三端记忆互通。
-- v2.0.0：首个公开发布版（弧梦鱼人插件），对齐伪人插件 1.5.0，看门狗 13 项。
+- v2.0.0：首个公开发布版（弧梦大肥鱼通用聊天插件），对齐伪人插件 1.5.0，看门狗 13 项。
 - v0.1.1 / v0.1.0：内部迭代版（未公开发布）。
