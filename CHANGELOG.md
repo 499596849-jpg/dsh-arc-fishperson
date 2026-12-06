@@ -54,7 +54,7 @@ Linux 真适配（实验性）：不止「插件本身能装」，还给出让�
 
 ## 2.0.0（2026-12-06，首个公开发布版）
 
-弧梦鱼人插件 V2.0，针对伪人插件（`dsh-douyin-browser-local`）的专项优化配套插件，非官方出品。
+弧梦大肥鱼通用聊天插件 V2.0，针对伪人插件（`dsh-douyin-browser-local`）的专项优化配套插件，非官方出品。
 感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源项目 [dsh-douyin-agent](https://github.com/LockyBee/dsh-douyin-agent)。
 
 - 兼容伪人插件 1.5.0：`video-limits-v2`、`needs_user`、`lastSwitchDiagnostic`、`video-usage.json`。
