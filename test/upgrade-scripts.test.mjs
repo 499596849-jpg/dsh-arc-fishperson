@@ -46,11 +46,36 @@ function run(args, fixture) {
   const env = {
     ...process.env,
     DSH_HOME: path.join(fixture.root, 'dsh-home'),
+    // 覆盖测试进程可能继承的真实 profile 目录，确保读到的是 fixture 环境。
+    DSH_PROFILE_DIR: path.join(fixture.root, 'no-profile'),
     XINHU_PERSONA_HOME: path.join(fixture.root, 'persona-home'),
     DOUYIN_RUNTIME_LOCATION_FILE: fixture.location,
   }
   return spawnSync(process.execPath, [SCRIPT, ...args], { env, encoding: 'utf8' })
 }
+
+test('douyin-compat：只读报告可输出 JSON，未安装版本判 missing', () => {
+  const fixture = makeFixture()
+  const script = path.join(path.dirname(SCRIPT), 'douyin-compat.mjs')
+  const env = {
+    ...process.env,
+    DSH_HOME: path.join(fixture.root, 'dsh-home'),
+    // 覆盖测试进程可能继承的真实 profile 目录，确保读到的是 fixture 环境。
+    DSH_PROFILE_DIR: path.join(fixture.root, 'no-profile'),
+    XINHU_PERSONA_HOME: path.join(fixture.root, 'persona-home'),
+    DOUYIN_RUNTIME_LOCATION_FILE: fixture.location,
+  }
+  const result = spawnSync(process.execPath, [script, '--json'], { env, encoding: 'utf8' })
+  assert.equal(result.status, 0, result.stdout + result.stderr)
+  const report = JSON.parse(result.stdout)
+  assert.equal(report.ok, true)
+  assert.equal(report.compatibility.level, 'missing')
+  assert.equal(report.runtime.available, true)
+  assert.ok(report.files.some((item) => item.name === 'video-policy.json' && item.exists))
+  assert.ok(Array.isArray(report.advice) && report.advice.length > 0)
+  // 只读：不改 fixture 的时段文件
+  assert.equal(fs.readFileSync(fixture.policyFile, 'utf8').includes('"windows"'), true)
+})
 
 test('默认只检查：报告阻塞，不改 video-policy', () => {
   const fixture = makeFixture()

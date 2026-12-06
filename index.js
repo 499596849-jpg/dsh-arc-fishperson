@@ -24,6 +24,7 @@ import {
 } from './lib/persona.mjs'
 import { recall, remember, digest, memoryHealth } from './lib/memory.mjs'
 import { collectHealth, formatHealth, readLastHealth, writeLastHealth } from './lib/ops.mjs'
+import { assessDouyinVersion } from './lib/compat.mjs'
 import { QqBotApi, QqBotGateway, buildIntentMask } from './lib/qqbot-api.mjs'
 import { QqBotChannel } from './lib/qqbot.mjs'
 import { createToolDefinitions, JSON_OUTPUT } from './lib/tools.mjs'
@@ -31,7 +32,7 @@ import { formatError, dateInShanghai, exists, readJson } from './lib/util.mjs'
 
 export const inject = ['tools']
 
-const PLUGIN_VERSION = '2.0.2'
+const PLUGIN_VERSION = '2.0.3'
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 
 const state = {
@@ -40,6 +41,8 @@ const state = {
   configPath: '',
   warnings: [],
   douyin: null,
+  // 伪人插件安装版本（不要求已安装：Linux 上可以只跑 QQ 通道与记忆互通）。
+  douyinPlugin: { installed: false, version: '', manifest: '' },
   api: null,
   gateway: null,
   channel: null,
@@ -77,6 +80,7 @@ function resolveDouyin() {
 
 function refreshPaths() {
   state.douyin = resolveDouyin()
+  state.douyinPlugin = installedPlugin('dsh-douyin-browser-local')
   return state.douyin
 }
 
@@ -144,7 +148,11 @@ async function detectIntegrations({ force = false } = {}) {
     },
     bridge: { installed: bridgePlugin.installed, version: bridgePlugin.version },
     town: { installed: townPlugin.installed, version: townPlugin.version },
-    douyinPlugin: { installed: douyinPlugin.installed, version: douyinPlugin.version },
+    douyinPlugin: {
+      installed: douyinPlugin.installed,
+      version: douyinPlugin.version,
+      compatibility: assessDouyinVersion(douyinPlugin.version),
+    },
   }
   state.integrationCache = { at: now, value }
   return value
@@ -263,7 +271,7 @@ function refreshHubFacts(id) {
 
 function readHealth(now = Date.now()) {
   if (state.lastHealth && now - state.lastHealthAt < 5 * 60_000) return state.lastHealth
-  const health = collectHealth({ douyin: state.douyin, config: state.config, now })
+  const health = collectHealth({ douyin: state.douyin, douyinPlugin: state.douyinPlugin, config: state.config, now })
   state.lastHealth = health
   state.lastHealthAt = now
   return health
@@ -560,7 +568,7 @@ function bootstrap() {
   state.configPath = loaded.path
   state.warnings = loaded.warnings
   refreshPaths()
-  state.lastHealth = collectHealth({ douyin: state.douyin, config: state.config, now: Date.now() })
+  state.lastHealth = collectHealth({ douyin: state.douyin, douyinPlugin: state.douyinPlugin, config: state.config, now: Date.now() })
   state.lastHealthAt = Date.now()
   try { writeLastHealth(personaDataDir(), state.lastHealth) } catch {}
   if (state.config.attachPromptContext) registerPromptAnchor()

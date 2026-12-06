@@ -167,6 +167,23 @@ export QQBOT_APP_SECRET='<你的 AppSecret>'
 - 抖音侧是否读 QQ 记忆，取决于伪人插件自己的「QQ 跨应用共享」开关（它自己的隐私策略）。
 - `persona_status` 的 `memory.bySource` 会显示各来源条数，可直接核对是不是同一份库。
 
+### 与伪人插件的版本兼容与升级
+
+| 伪人插件版本 | 状态 | 说明 |
+| --- | --- | --- |
+| 未安装 | 可用（非抖音功能） | Linux 常见；QQ 通道 / 记忆契约 / 中枢·桥·小镇互通正常 |
+| < 1.4.4 | 太旧 | 建议升级；缺 `video-usage`、`needs_user` 等新字段 |
+| 1.4.4 – 1.5.x | 已支持 | 1.5.0 为实测对齐基线 |
+| 1.6.x – 1.x | 未实测 | 按 1.x 契约读取，状态里标提醒 |
+| >= 2.0.0 | 未适配 | 安全降级读取，状态里标不支持 |
+
+- `persona_status` 的 `integrations.douyinPlugin.compatibility` 直接给判定和说明；
+- 看门狗新增 `douyin-version` 检查：太旧 / 未实测 / 2.x 给提醒，未安装不打扰；
+- 升级流程：
+  1. 升级前：`node scripts/check-douyin-upgrade.mjs`（阻塞项检查；`--proposal` / `--apply` 处理时段上限）
+  2. 装新版并重启 DSH
+  3. 升级后：`node scripts/verify-douyin-1.5.0.mjs`（1.5.0 专项验收）或 `node scripts/douyin-compat.mjs`（通用兼容报告）
+
 ## 数据与隐私
 
 **读取（只读）**
@@ -212,7 +229,8 @@ node --test test/*.test.mjs
 node scripts/check-douyin-upgrade.mjs            # 升级前兼容检查
 node scripts/check-douyin-upgrade.mjs --proposal # 生成合并提议，不改原文件
 node scripts/check-douyin-upgrade.mjs --apply    # 备份后自动合并时段，再升级
-node scripts/verify-douyin-1.5.0.mjs             # 升级后验收
+node scripts/verify-douyin-1.5.0.mjs             # 1.5.0 升级后验收
+node scripts/douyin-compat.mjs                   # 通用兼容报告（版本/字段/记忆库）
 
 # QQ 通道离线自检（不联网、不需要 AppID）
 node scripts/qqbot-selftest.mjs
@@ -230,6 +248,7 @@ node scripts/pack.mjs
 
 ## 版本
 
+- v2.0.3：伪人插件版本兼容与升级支持（版本探测、`douyin-version` 看门狗、`douyin-compat.mjs` 通用报告、升级流程文档）。
 - v2.0.2：跨平台（Windows / Linux），移除 `os: win32` 限制，文档分平台说明；功能与 2.0.1 相同。
 - v2.0.1：打通 QQ / 抖音 / 小镇三端记忆互通。
 - v2.0.0：首个公开发布版（弧梦鱼人插件），对齐伪人插件 1.5.0，看门狗 13 项。

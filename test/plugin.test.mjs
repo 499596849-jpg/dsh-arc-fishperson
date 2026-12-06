@@ -54,6 +54,12 @@ test('apply 注册 8 个工具，persona_status / persona_health 可执行', asy
     assert.equal(status.integrations.hub.reachable, false)
     assert.match(status.integrations.hub.url, /59999/)
     assert.equal(typeof status.integrations.douyinPlugin.installed, 'boolean')
+    assert.equal(typeof status.integrations.douyinPlugin.version, 'string')
+    assert.ok(
+      ['missing', 'ok', 'untested', 'unsupported', 'unknown', 'too-old']
+        .includes(status.integrations.douyinPlugin.compatibility.level),
+    )
+    assert.equal(typeof status.integrations.douyinPlugin.compatibility.note, 'string')
     assert.equal(typeof status.integrations.bridge.installed, 'boolean')
     assert.equal(typeof status.integrations.town.installed, 'boolean')
 

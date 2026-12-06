@@ -162,7 +162,7 @@ function findCheck(health, id) {
   return check
 }
 
-test('collectHealth：健康快照 status=ok，覆盖契约 13 项检查（含 1.5.0 三项）', (t) => {
+test('collectHealth：健康快照 status=ok，覆盖契约 14 项检查（含 1.5.0 三项与版本兼容）', (t) => {
   const root = makeTempDir(t)
   const douyin = makeDouyin(root)
   seedHealthy(douyin)
@@ -172,6 +172,7 @@ test('collectHealth：健康快照 status=ok，覆盖契约 13 项检查（含 1
   assert.equal(health.generatedAt, NOW)
   assert.deepEqual(health.checks.map((check) => check.id), [
     'douyin-runtime',
+    'douyin-version',
     'policy-over-limit',
     'policy-disabled',
     'schedule-failures',
@@ -186,7 +187,7 @@ test('collectHealth：健康快照 status=ok，覆盖契约 13 项检查（含 1
     'memory-unreadable',
   ])
   for (const required of [
-    'policy-over-limit', 'policy-disabled', 'schedule-failures', 'lock-stale',
+    'douyin-version', 'policy-over-limit', 'policy-disabled', 'schedule-failures', 'lock-stale',
     'watch-failed', 'watch-needs-user', 'watch-switch', 'token-gap', 'usage-video-ledger',
     'interest-stalled', 'report-missing', 'memory-unreadable',
   ]) {
@@ -432,7 +433,7 @@ test('collectHealth：所有文件缺失时降级不抛', (t) => {
 
   const health = collectHealth({ douyin, config: {}, now: NOW })
   assert.ok(['ok', 'warn', 'critical'].includes(health.status))
-  assert.equal(health.checks.length, 13)
+  assert.equal(health.checks.length, 14)
   assert.equal(health.stats.schedule.total, 0)
   assert.equal(health.stats.schedule.failures24h, 0)
   assert.equal(health.stats.lock.present, false)
@@ -446,7 +447,31 @@ test('collectHealth：所有文件缺失时降级不抛', (t) => {
 
   const withoutDouyin = collectHealth({ now: NOW })
   assert.ok(['ok', 'warn', 'critical'].includes(withoutDouyin.status))
-  assert.equal(withoutDouyin.checks.length, 13)
+  assert.equal(withoutDouyin.checks.length, 14)
+})
+
+test('collectHealth：伪人插件版本兼容判定（ok / 太旧 / 2.x / 未安装）', (t) => {
+  const root = makeTempDir(t)
+  const douyin = makeDouyin(root)
+  seedHealthy(douyin)
+
+  const ok = collectHealth({ douyin, douyinPlugin: { installed: true, version: '1.5.0' }, config: {}, now: NOW })
+  assert.equal(findCheck(ok, 'douyin-version').status, 'ok')
+  assert.equal(ok.stats.douyin.version, '1.5.0')
+
+  const tooOld = collectHealth({ douyin, douyinPlugin: { installed: true, version: '1.3.0' }, config: {}, now: NOW })
+  assert.equal(findCheck(tooOld, 'douyin-version').status, 'warn')
+
+  const tooNew = collectHealth({ douyin, douyinPlugin: { installed: true, version: '2.0.0' }, config: {}, now: NOW })
+  assert.equal(findCheck(tooNew, 'douyin-version').status, 'warn')
+  assert.match(findCheck(tooNew, 'douyin-version').evidence, /1\.x|2\.x/)
+
+  const untested = collectHealth({ douyin, douyinPlugin: { installed: true, version: '1.6.0' }, config: {}, now: NOW })
+  assert.equal(findCheck(untested, 'douyin-version').status, 'warn')
+
+  const absent = collectHealth({ douyin, douyinPlugin: { installed: false, version: '' }, config: {}, now: NOW })
+  assert.equal(findCheck(absent, 'douyin-version').status, 'ok')
+  assert.equal(absent.stats.douyin.version, '')
 })
 
 test('collectHealth：state 文件损坏也降级不抛', (t) => {
@@ -467,7 +492,7 @@ test('collectHealth：state 文件损坏也降级不抛', (t) => {
 
   const health = collectHealth({ douyin, config: {}, now: NOW })
   assert.ok(['warn', 'critical'].includes(health.status))
-  assert.equal(health.checks.length, 13)
+  assert.equal(health.checks.length, 14)
   assert.equal(health.stats.policy.windows, 0)
   assert.equal(health.stats.policy.enabled, false)
   assert.equal(health.stats.schedule.total, 0)
@@ -567,7 +592,7 @@ test('formatHealth：正常只计通过数，异常带 fix 且总长 ≤1200', (
 
   const healthyText = formatHealth(healthy)
   assert.match(healthyText, /正常（ok）/)
-  assert.match(healthyText, /统计：通过 13\/13 项/)
+  assert.match(healthyText, /统计：通过 14\/14 项/)
   assert.equal(/- \[/.test(healthyText), false)
   assert.ok(healthyText.length <= 1200)
 

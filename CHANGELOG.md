@@ -1,5 +1,19 @@
 # 更新记录
 
+## 2.0.3（2026-12-06）
+
+伪人插件版本兼容与升级支持：不再只认 1.5.0 一个版本。
+
+- 新增 `lib/compat.mjs`：版本解析/比较 + 兼容判定
+  （`missing` 未安装 / `too-old` <1.4.4 / `ok` 1.4.4–1.5.x / `untested` 1.6–1.x / `unsupported` >=2.0 / `unknown`）。
+- `persona_status.integrations.douyinPlugin` 增加 `compatibility`（level/version/min/tested/note）。
+- 看门狗新增 `douyin-version` 检查（总 14 项）：太旧/未实测/2.x 给提醒，未安装不打扰；
+  统计行显示「伪人插件 vX」。
+- 新增 `scripts/douyin-compat.mjs`：通用兼容报告（安装版本、兼容判定、state 关键文件字段、
+  播放账本、记忆库可读性、升级建议），支持 `--json`；只读、退出码恒 0。
+- README 增加版本兼容矩阵与升级流程（check → 装新版 → verify/douyin-compat）。
+- 新字段全部可选：旧版本/未安装时自动降级，不影响 QQ 通道与记忆互通。
+
 ## 2.0.2（2026-12-06）
 
 跨平台：Windows / Linux 都能装、都能跑。
