@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2.0.2（2026-12-06）
+
+跨平台：Windows / Linux 都能装、都能跑。
+
+- 移除 `package.json` 的 `os: ["win32"]` 限制；运行时只依赖 Node 内置模块，无平台专属调用。
+- 文档分平台：配置路径改为 `$DSH_HOME`（Windows 写 `%DSH_HOME%`），
+  环境变量给 Windows PowerShell / Linux bash 两种写法，开发命令改为通用 shell。
+- 新增 `test/platform.test.mjs`：断言包不再限制平台、运行时代码无 `cmd /c`、`mklink`、`powershell.exe`、
+  写死盘符；路径统一走 `node:path` 与 `os.homedir()`。
+- Linux 说明：上游伪人插件目前仅 Windows，Linux 上不装它也能用 QQ 通道、记忆契约、
+  中枢 / 互通桥 / 小镇互通；看门狗会提示未安装伪人插件（预期行为）。
+- 功能与 2.0.1 相同。
+
 ## 2.0.1（2026-12-06）
 
 打通三端记忆互通（QQ / 抖音 / 弧梦小镇），全部走同一份 `shared.sqlite` 与弧梦互通桥。

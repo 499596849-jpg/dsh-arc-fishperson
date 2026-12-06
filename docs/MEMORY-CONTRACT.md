@@ -5,7 +5,7 @@
 
 ## 1. 库与表
 
-- 位置：伪人插件 `runtime-location.json` 里的 `memoryDbPath`（默认 `%DSH_HOME%\douyin-browser\memory\shared.sqlite`；
+- 位置：伪人插件 `runtime-location.json` 里的 `memoryDbPath`（默认 `$DSH_HOME/douyin-browser/memory/shared.sqlite`，Windows 为 `%DSH_HOME%`；
   换机/换盘以记录为准）。
 - 表：`memory_entries`（事实/记忆）、`qq_sync_state`（QQ 同步水位）、`memory_dependencies`（派生依赖）、
   `memory_source_times`（源更新时间）。

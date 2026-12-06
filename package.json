@@ -1,6 +1,6 @@
 {
   "name": "dsh-arc-fishperson",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "type": "module",
   "description": "弧梦鱼人插件 V2.0：针对伪人插件（dsh-douyin-browser-local / 大肥鱼抖音助手）的专项优化配套插件——人格与记忆契约、13 项运行看门狗、QQ 官方 QQbot 通道，兼容 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇。非官方出品，致谢原作者。",
   "license": "MIT",
@@ -51,9 +51,6 @@
     "node": ">=22.13",
     "dsh": ">=0.2.0-rc.2 <0.3.0-0"
   },
-  "os": [
-    "win32"
-  ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "check": "node --check index.js && node --check lib/paths.mjs && node --check lib/util.mjs && node --check lib/config.mjs && node --check lib/persona.mjs && node --check lib/memory.mjs && node --check lib/ops.mjs && node --check lib/qqbot-api.mjs && node --check lib/qqbot.mjs && node --check lib/tools.mjs",

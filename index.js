@@ -31,7 +31,7 @@ import { formatError, dateInShanghai, exists, readJson } from './lib/util.mjs'
 
 export const inject = ['tools']
 
-const PLUGIN_VERSION = '2.0.1'
+const PLUGIN_VERSION = '2.0.2'
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 
 const state = {

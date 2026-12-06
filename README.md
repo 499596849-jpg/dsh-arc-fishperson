@@ -29,18 +29,22 @@
 
 ## 前置要求
 
-- Windows（配套的伪人插件目前仅 Windows）
+- **Windows / Linux**（macOS 未验证；代码只依赖 Node 内置模块，无平台专属调用）
 - Node.js 22.13+
 - DSH 0.2.x（Host-only bundle）
-- 已安装并运行过伪人插件 `dsh-douyin-browser-local` 1.4.4+（1.5.0 已对齐）
+- 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+（上游目前仅 Windows）。
+  Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
+  只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
 
 ## 安装
 
-1. 解压 `dsh-arc-fishperson-2.0.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
+1. 解压 `dsh-arc-fishperson-2.0.2.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
 3. 刷新/重启 DSH，插件页出现「弧梦鱼人插件 V2.0」。
 
-### 从旧预览版升级（0.1.x → 2.0.0）
+Windows 和 Linux 的安装方式相同；路径直接用你系统里的绝对路径（Linux 形如 `/home/you/...`）。
+
+### 从旧预览版升级（0.1.x → 2.0.x）
 
 旧包名是 `dsh-xinhu-persona`、Cordis 条目 id 是 `xinhu-persona`；V2.0 改为 `dsh-arc-fishperson` / `arc-fishperson`。
 **先卸载旧插件再装新版**，否则可能同时出现两套工具：
@@ -49,7 +53,7 @@
 plugin_manager: remove_bundle  target = dsh-xinhu-persona
 ```
 
-配置目录沿用 `%DSH_HOME%/xinhu-persona`，旧 settings.json 会继续生效。
+配置目录沿用 `$DSH_HOME/xinhu-persona`（Windows 为 `%DSH_HOME%/xinhu-persona`），旧 settings.json 会继续生效。
 
 ### 卸载
 
@@ -57,11 +61,12 @@ plugin_manager: remove_bundle  target = dsh-xinhu-persona
 plugin_manager: remove_bundle  target = dsh-arc-fishperson
 ```
 
-如需清空本地数据，再删除 `%DSH_HOME%/xinhu-persona` 目录。
+如需清空本地数据，再删除 `$DSH_HOME/xinhu-persona` 目录。
 
 ## 配置
 
-配置在 `%DSH_HOME%/xinhu-persona/settings.json`（目录名沿用旧标识，避免升级丢配置；首次启动自动生成），
+配置在 `$DSH_HOME/xinhu-persona/settings.json`（Windows：`%DSH_HOME%\xinhu-persona\settings.json`；
+目录名沿用旧标识，避免升级丢配置；首次启动自动生成），
 安装包内 `config.json` 是字段说明。升级插件包不会覆盖你的 settings。
 路径类字段（`memoryDbPath` / `personaCardPath` / `douyinRuntimeFile`）和接口地址只能手工编辑文件，工具不能改。
 
@@ -71,7 +76,7 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
 | --- | --- | --- |
 | `memoryDbPath` | 空 | 空 = 自动跟随伪人插件 `runtime-location.json`；填了就用它 |
 | `personaCardPath` | 空 | 空 = `memoryDir/persona/role-card.md` |
-| `douyinRuntimeFile` | 空 | 空 = `%DSH_HOME%/douyin-browser/runtime-location.json` |
+| `douyinRuntimeFile` | 空 | 空 = `$DSH_HOME/douyin-browser/runtime-location.json`（Windows 为 `%DSH_HOME%`） |
 | `hubUrl` | `http://127.0.0.1:4787` | XINHU 数字中枢地址；写记忆后刷新 facts |
 | `hubFactsRefresh` | `true` | 写记忆后是否把新条目导入中枢记忆区 |
 | `attachPromptContext` | `false` | 是否在 DSH 系统提示里加人格锚点（默认关，避免和互通桥重复注入） |
@@ -87,9 +92,12 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
 2. 只勾选「私域消息 / 单聊」和「群聊 @ 消息」相关权限；先用**沙箱**环境联调。
 3. 把 AppID 填进 settings.json 的 `qqbot.appId`；AppSecret 建议放环境变量：
 
-```powershell
-# 只影响当前用户；重启 DSH 后仍生效
+```bash
+# Windows PowerShell（只影响当前用户；重启 DSH 后仍生效）
 [Environment]::SetEnvironmentVariable('QQBOT_APP_SECRET', '<你的 AppSecret>', 'User')
+
+# Linux / macOS（写进 ~/.bashrc 或 ~/.profile）
+export QQBOT_APP_SECRET='<你的 AppSecret>'
 ```
 
 也可以直接填 `qqbot.appSecret`（本地文件 0600 权限，不推荐）。
@@ -175,7 +183,7 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
 
 **本地保存**
 
-- `%DSH_HOME%/xinhu-persona/settings.json`：配置（AppSecret 不回显）
+- `$DSH_HOME/xinhu-persona/settings.json`：配置（AppSecret 不回显；Windows 为 `%DSH_HOME%`）
 - `.../qqbot/history.json`：每联系人最多 30 条聊天记录（明文，可用 `qqbot.maxHistoryPerContact` 调小）
 - `.../qqbot/state.json`：待许可、预算、去重等运行状态
 - `.../ops/health.json`：看门狗最近快照（24 小时内）
@@ -195,7 +203,7 @@ plugin_manager: remove_bundle  target = dsh-arc-fishperson
 
 ## 开发
 
-```powershell
+```bash
 cd <插件目录>
 node --check index.js
 node --test test/*.test.mjs
@@ -215,12 +223,14 @@ node scripts/preflight.mjs
 
 打包发布：
 
-```powershell
+```bash
 node scripts/pack.mjs
-# 产物：dist\dsh-arc-fishperson-<version>.zip
+# 产物：dist/dsh-arc-fishperson-<version>.zip（Windows 也支持 / 分隔符）
 ```
 
 ## 版本
 
+- v2.0.2：跨平台（Windows / Linux），移除 `os: win32` 限制，文档分平台说明；功能与 2.0.1 相同。
+- v2.0.1：打通 QQ / 抖音 / 小镇三端记忆互通。
 - v2.0.0：首个公开发布版（弧梦鱼人插件），对齐伪人插件 1.5.0，看门狗 13 项。
 - v0.1.1 / v0.1.0：内部迭代版（未公开发布）。
