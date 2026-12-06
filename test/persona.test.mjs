@@ -86,7 +86,7 @@ test('提示词包含人格卡、摘要与回复规则', () => {
   assert.match(buildChannelRules({ channel: 'QQ' }), /QQ/)
 
   const anchor = buildPromptAnchor({ card, stateSummary })
-  assert.match(anchor, /弧梦鱼人插件/)
+  assert.match(anchor, /弧梦大肥鱼通用聊天插件/)
   assert.ok(anchor.length > 100)
 })
 
