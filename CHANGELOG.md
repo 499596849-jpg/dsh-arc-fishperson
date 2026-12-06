@@ -1,5 +1,18 @@
 # 更新记录
 
+## 2.0.4（2026-12-06）
+
+Linux 真适配（实验性）：不止「插件本身能装」，还给出让上游伪人插件在 Linux 跑起来的方案。
+
+- 新增 `lib/linux-adapter.mjs` + `scripts/linux-adapter.mjs`：
+  - 给上游伪人插件目录打补丁：去掉 `package.json` 的 `os:win32`、把 Playwright 的
+    `channel: 'msedge'` 改成可配置（Linux 用系统 Chromium）、浏览器探测函数支持 Linux 找 Chromium；
+  - 自动备份 `.linux-bak`，`--revert` 一键回滚；`--check`/`--json` 只读检查就绪状态。
+- 新增 `docs/LINUX.md`：从装 Chromium、`npm pack` 解压上游、打补丁、装进 DSH、登录、验证到回滚的完整步骤。
+- Windows 行为不变（补丁里保留 win32 分支）；本插件在 Linux 不装上游也能用 QQ 通道与记忆互通。
+- 诚实标注：开发机为 Windows，补丁与文档按上游 1.5.0 源码静态/单元验证，未在真实 Linux 实机跑通。
+- 新增 4 项适配器单元测试（检查/打补丁/重复幂等/回滚/缺目录降级），测试总数 93 → 97。
+
 ## 2.0.3（2026-12-06）
 
 伪人插件版本兼容与升级支持：不再只认 1.5.0 一个版本。

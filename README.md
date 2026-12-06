@@ -35,6 +35,8 @@
 - 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+（上游目前仅 Windows）。
   Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
   只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
+  Linux 上想连抖音侧：见 [Linux 部署指南](docs/LINUX.md)，用 `scripts/linux-adapter.mjs`
+  把上游的 Edge/平台限制改成 Chromium（实验性）。
 
 ## 安装
 
@@ -232,6 +234,9 @@ node scripts/check-douyin-upgrade.mjs --apply    # 备份后自动合并时段�
 node scripts/verify-douyin-1.5.0.mjs             # 1.5.0 升级后验收
 node scripts/douyin-compat.mjs                   # 通用兼容报告（版本/字段/记忆库）
 
+# Linux：给上游伪人插件打 Chromium 适配补丁（先备份，可 --revert）
+node scripts/linux-adapter.mjs --apply --path <伪人插件解压目录>
+
 # QQ 通道离线自检（不联网、不需要 AppID）
 node scripts/qqbot-selftest.mjs
 
@@ -248,6 +253,7 @@ node scripts/pack.mjs
 
 ## 版本
 
+- v2.0.4：Linux 真适配（`scripts/linux-adapter.mjs` + `docs/LINUX.md`）：给上游去 `os` 限制、浏览器改 Chromium、探测支持 Linux，可回滚；实验性，未实机验证。
 - v2.0.3：伪人插件版本兼容与升级支持（版本探测、`douyin-version` 看门狗、`douyin-compat.mjs` 通用报告、升级流程文档）。
 - v2.0.2：跨平台（Windows / Linux），移除 `os: win32` 限制，文档分平台说明；功能与 2.0.1 相同。
 - v2.0.1：打通 QQ / 抖音 / 小镇三端记忆互通。
