@@ -1,6 +1,6 @@
 # Linux 部署指南（实验性）
 
-> 目标：在 Linux 上跑「弧梦鱼人插件 + 上游伪人插件（dsh-douyin-browser-local）」。
+> 目标：在 Linux 上跑「弧梦大肥鱼通用聊天插件 + 上游伪人插件（dsh-douyin-browser-local）」。
 > 上游官方只支持 Windows（依赖 Microsoft Edge），我们用 `scripts/linux-adapter.mjs` 把它的
 > **安装限制**和**浏览器层**改成 Chromium，业务逻辑不动，Windows 行为不变。
 >
@@ -14,7 +14,7 @@
 - DSH 0.2.x（Host-only bundle 形态）
 - 系统 Chromium / Chrome（见第 2 步）
 
-## 1. 装弧梦鱼人插件（本插件）
+## 1. 装弧梦大肥鱼通用聊天插件（本插件）
 
 按 README 正常安装即可，本插件本身跨平台：
 
