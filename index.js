@@ -1,5 +1,5 @@
 /**
- * dsh-arc-fishperson · 弧梦鱼人插件 V2.0
+ * dsh-arc-fishperson · 弧梦大肥鱼通用聊天插件 V2.0
  *
  * 一个 Host-only 的 DSH 插件，把伪人插件（dsh-douyin-browser-local，大肥鱼抖音助手）
  * 的人格卡与共用记忆，接到 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇，并提供：
