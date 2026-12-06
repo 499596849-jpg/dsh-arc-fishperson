@@ -1,4 +1,4 @@
-# 记忆契约 v1（弧梦鱼人插件）
+# 记忆契约 v1（弧梦大肥鱼通用聊天插件）
 
 本契约定义**多个插件共用同一份伪人插件记忆库**时的写法。库文件由伪人插件
 （`dsh-douyin-browser-local` 的 `qq-sync.mjs`）建表和维护；其他插件只能读写，不能改表结构。
@@ -65,7 +65,7 @@
 
 | 写入方 | 命名空间 | 示例 |
 | --- | --- | --- |
-| 弧梦鱼人插件 | `xinhu-persona:`（命名空间沿用旧标识，兼容已写入数据） | `xinhu-persona:3f2a…` |
+| 弧梦大肥鱼通用聊天插件 | `xinhu-persona:`（命名空间沿用旧标识，兼容已写入数据） | `xinhu-persona:3f2a…` |
 | 弧梦小镇 | `arc-town:` | `arc-town:diary:2026-12-06` |
 | 弧梦互通桥 | `dsh-bridge:` | `dsh-bridge:3f2a…` |
 | XINHU 中枢 | `hub-bridge:` | `hub-bridge:…` |
