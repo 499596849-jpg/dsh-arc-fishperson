@@ -1,4 +1,4 @@
-# 弧梦大肥鱼通用聊天插件 V2.1 · dsh-arc-fishperson
+# 弧梦大肥鱼通用聊天插件 V2.2 · dsh-arc-fishperson
 
 > 这是针对 **伪人插件**（[`dsh-douyin-browser-local`](https://github.com/LockyBee/dsh-douyin-agent)，大肥鱼抖音助手）的
 > **专项优化配套插件**，不是官方出品。感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源工作。
@@ -12,7 +12,7 @@
 1. **运行看门狗**——调度失败、锁残留、token 记账盲区、兴趣卡停更、日报缺失，一次查清；
 2. **QQ 官方 QQbot 通道**——让同一份人格住进 QQ 开放平台的官方机器人（私聊 + 群 @ 被动回复）。
 
-> 这是一个 Host-only 的 DSH 插件，不依赖浏览器、不读登录资料、不改伪人插件任何文件。
+> 这是一个 DSH 插件（Host 工具 + 设置页 UI），不依赖浏览器、不读登录资料、不改伪人插件任何文件；界面支持中英双语。
 
 ## 能力
 
@@ -40,7 +40,7 @@
 
 ## 安装
 
-1. 解压 `dsh-arc-fishperson-2.1.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
+1. 解压 `dsh-arc-fishperson-2.2.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
 3. 刷新/重启 DSH，插件页出现「弧梦大肥鱼通用聊天插件 V2.0」。
 
@@ -253,6 +253,7 @@ node scripts/pack.mjs
 
 ## 版本
 
+- v2.2.0：新增中英双语设置页「通用聊天插件 / Arc Chat」与侧栏入口；补齐英文 README；与数字中枢 1.0.5+ / 互通桥 0.2.0+ / 伪人插件 1.5.2+ 互通；零配置自动探测。
 - v2.1.0：适配 DSH 0.3.x / DeepSeek V4.1 1214；engines 放宽到 `<0.4.0-0`；兼容基线对齐伪人插件 1.5.2；提醒 DSH 0.3 需升级上游到 1.5.2+ 才有「设置 → 刷抖音」；玩法与工具不变。
 - v2.0.4：Linux 真适配（`scripts/linux-adapter.mjs` + `docs/LINUX.md`）：给上游去 `os` 限制、浏览器改 Chromium、探测支持 Linux，可回滚；实验性，未实机验证。
 - v2.0.3：伪人插件版本兼容与升级支持（版本探测、`douyin-version` 看门狗、`douyin-compat.mjs` 通用报告、升级流程文档）。
