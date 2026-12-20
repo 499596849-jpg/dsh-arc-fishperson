@@ -1,4 +1,4 @@
-# Linux 部署指南（实验性）
+﻿# Linux 部署指南（实验性）
 
 > 目标：在 Linux 上跑「弧梦大肥鱼通用聊天插件 + 上游伪人插件（dsh-douyin-browser-local）」。
 > 上游官方只支持 Windows（依赖 Microsoft Edge），我们用 `scripts/linux-adapter.mjs` 把它的
@@ -11,7 +11,7 @@
 
 - Linux x64 / arm64，有图形环境（或 Xvfb）
 - Node.js 22.13+（`node -v` 确认）
-- DSH 0.2.x（Host-only bundle 形态）
+- DSH 0.2.x / 0.3.x（Host-only bundle 形态）
 - 系统 Chromium / Chrome（见第 2 步）
 
 ## 1. 装弧梦大肥鱼通用聊天插件（本插件）
@@ -121,3 +121,4 @@ node /path/to/dsh-arc-fishperson/scripts/linux-adapter.mjs --revert --path ~/dou
 
 # 卸载：从 DSH 插件管理移除伪人插件，删除 ~/douyin-upstream 即可；本插件不受影响。
 ```
+

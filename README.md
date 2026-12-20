@@ -1,4 +1,4 @@
-# 弧梦大肥鱼通用聊天插件 V2.0 · dsh-arc-fishperson
+# 弧梦大肥鱼通用聊天插件 V2.1 · dsh-arc-fishperson
 
 > 这是针对 **伪人插件**（[`dsh-douyin-browser-local`](https://github.com/LockyBee/dsh-douyin-agent)，大肥鱼抖音助手）的
 > **专项优化配套插件**，不是官方出品。感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源工作。
@@ -31,8 +31,8 @@
 
 - **Windows / Linux**（macOS 未验证；代码只依赖 Node 内置模块，无平台专属调用）
 - Node.js 22.13+
-- DSH 0.2.x（Host-only bundle）
-- 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+（上游目前仅 Windows）。
+- DSH 0.2.x / 0.3.x（Host-only bundle；已在 DSH 0.3.0-rc.2 + DeepSeek V4.1 1214 下验证）
+- 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+；DSH 0.3.x 请装 **1.5.2+**（1.5.0 会被 DSH 0.3 按 engines 判为不兼容而停用，设置里也就没有「刷抖音」入口）。
   Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
   只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
   Linux 上想连抖音侧：见 [Linux 部署指南](docs/LINUX.md)，用 `scripts/linux-adapter.mjs`
@@ -40,13 +40,13 @@
 
 ## 安装
 
-1. 解压 `dsh-arc-fishperson-2.0.2.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
+1. 解压 `dsh-arc-fishperson-2.1.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
 3. 刷新/重启 DSH，插件页出现「弧梦大肥鱼通用聊天插件 V2.0」。
 
 Windows 和 Linux 的安装方式相同；路径直接用你系统里的绝对路径（Linux 形如 `/home/you/...`）。
 
-### 从旧预览版升级（0.1.x → 2.0.x）
+### 从旧版升级（0.1.x / 2.0.x → 2.1.x）
 
 旧包名是 `dsh-xinhu-persona`、Cordis 条目 id 是 `xinhu-persona`；V2.0 改为 `dsh-arc-fishperson` / `arc-fishperson`。
 **先卸载旧插件再装新版**，否则可能同时出现两套工具：
@@ -253,6 +253,7 @@ node scripts/pack.mjs
 
 ## 版本
 
+- v2.1.0：适配 DSH 0.3.x / DeepSeek V4.1 1214；engines 放宽到 `<0.4.0-0`；兼容基线对齐伪人插件 1.5.2；提醒 DSH 0.3 需升级上游到 1.5.2+ 才有「设置 → 刷抖音」；玩法与工具不变。
 - v2.0.4：Linux 真适配（`scripts/linux-adapter.mjs` + `docs/LINUX.md`）：给上游去 `os` 限制、浏览器改 Chromium、探测支持 Linux，可回滚；实验性，未实机验证。
 - v2.0.3：伪人插件版本兼容与升级支持（版本探测、`douyin-version` 看门狗、`douyin-compat.mjs` 通用报告、升级流程文档）。
 - v2.0.2：跨平台（Windows / Linux），移除 `os: win32` 限制，文档分平台说明；功能与 2.0.1 相同。

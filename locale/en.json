@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "ArcDream Dafeiyu General Chat Plugin V2.0",
-    "description": "A third-party companion that optimizes for the douyin persona plugin: persona and memory contract, 13 runtime checks, official QQ bot channel, compatible with XINHU Hub, the arc bridge and Arc Town. Not affiliated with the upstream author."
+    "title": "ArcDream Dafeiyu General Chat Plugin V2.1",
+    "description": "A third-party companion for the douyin persona plugin: persona and memory contract, runtime checks, official QQ bot channel, compatible with XINHU Hub, the arc bridge and Arc Town; supports DSH 0.2.x / 0.3.x and DeepSeek V4.1 1214. Not affiliated with the upstream author."
   }
 }
