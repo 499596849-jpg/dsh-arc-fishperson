@@ -32,7 +32,7 @@ import { formatError, dateInShanghai, exists, readJson } from './lib/util.mjs'
 
 export const inject = ['tools']
 
-const PLUGIN_VERSION = '2.2.0'
+const PLUGIN_VERSION = '2.2.1'
 const PACKAGE_DIR = path.dirname(fileURLToPath(import.meta.url))
 
 const state = {
@@ -100,7 +100,7 @@ function installedPlugin(name) {
   return { installed: false, version: '', manifest: '' }
 }
 
-async function fetchJson(url, timeoutMs = 900) {
+async function fetchJson(url, timeoutMs = 2500) {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   timer.unref?.()
@@ -122,7 +122,16 @@ async function detectIntegrations({ force = false } = {}) {
   const douyinPlugin = installedPlugin('dsh-douyin-browser-local')
   const bridgePlugin = installedPlugin('dsh-arc-bridge')
   const townPlugin = installedPlugin('dsh-arc-town')
-  const hub = await fetchJson(`${state.config.hubUrl}/api/bridge/status`)
+  // Hub 1.0.5 的 /api/bridge/status 要顺带查工作区统计，首次可能要 0.5-2 秒；给足超时，失败再退回 /api/status。
+  let hub = await fetchJson(`${state.config.hubUrl}/api/bridge/status`, 4000)
+  let hubStatus = null
+  if (!hub.ok) {
+    hubStatus = await fetchJson(`${state.config.hubUrl}/api/status`, 3000)
+    if (hubStatus.ok && hubStatus.data) {
+      const memPath = String((hubStatus.data.bridge && hubStatus.data.bridge.memoryDbPath) || '')
+      hub = { ok: true, data: { version: hubStatus.data.version || '', memory: { ok: !!memPath, path: memPath } } }
+    }
+  }
   let hubMemoryPath = ''
   let sharesMemory = false
   if (hub.ok && hub.data && hub.data.memory && typeof hub.data.memory === 'object') {

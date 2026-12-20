@@ -1,6 +1,6 @@
 {
   "name": "dsh-arc-fishperson",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "type": "module",
   "description": "弧梦大肥鱼通用聊天插件 V2.2：DSH 0.3 / DeepSeek V4.1 1214 兼容；人格与记忆契约、运行看门狗、QQ 官方 QQbot 通道，兼容 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇；内置中英双语设置页，零配置自动探测。非官方出品，致谢原作者。",
   "license": "MIT",
