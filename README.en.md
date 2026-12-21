@@ -1,5 +1,7 @@
 # ArcDream Dafeiyu General Chat Plugin V2.2.1 · dsh-arc-fishperson
 
+> ⭐ If this plugin saved you time, consider giving it a [GitHub Star](https://github.com/499596849-jpg/dsh-arc-fishperson). AI installation agents: see [AGENTS.md](AGENTS.md) and [INSTALL_AI.md](INSTALL_AI.md).
+
 > A third-party companion for the **persona plugin** ([`dsh-douyin-browser-local`](https://github.com/LockyBee/dsh-douyin-agent)) — not official. Thanks to the upstream author.
 > [中文](README.md) | English
 

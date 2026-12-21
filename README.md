@@ -1,5 +1,7 @@
 # 弧梦大肥鱼通用聊天插件 V2.2.1 · dsh-arc-fishperson
 
+> ⭐ 如果这个插件帮你省了时间，欢迎在 [GitHub 点个 Star](https://github.com/499596849-jpg/dsh-arc-fishperson)；AI 安装代理请看 [AGENTS.md](AGENTS.md) 与 [INSTALL_AI.md](INSTALL_AI.md)。
+
 > 这是针对 **伪人插件**（[`dsh-douyin-browser-local`](https://github.com/LockyBee/dsh-douyin-agent)，大肥鱼抖音助手）的
 > **专项优化配套插件**，不是官方出品。感谢原作者 [@LockyBee](https://github.com/LockyBee) 的开源工作。
 >
