@@ -1,4 +1,4 @@
-# ArcDream Dafeiyu General Chat Plugin V2.2.1 · dsh-arc-fishperson
+# ArcDream Dafeiyu General Chat Plugin V2.3.0 · dsh-arc-fishperson
 
 > ⭐ If this plugin saved you time, consider giving it a [GitHub Star](https://github.com/499596849-jpg/dsh-arc-fishperson). AI installation agents: see [AGENTS.md](AGENTS.md) and [INSTALL_AI.md](INSTALL_AI.md).
 
@@ -21,13 +21,13 @@ Connects the persona card and shared memory to **XINHU Digital Hub / ArcDream Br
 ## Requirements
 
 - Windows / Linux (macOS untested); Node.js 22.13+.
-- DSH 0.2.x / 0.3.x (verified on DSH 0.3.0-rc.2 with DeepSeek V4.1 1214).
+- DSH 0.2.x / 0.3.x / 0.4.x (v2.3.0 verified on DSH 0.4.0-rc.2).
 - Optional: `dsh-douyin-browser-local` 1.4.4+; on DSH 0.3 install **1.5.2+** (1.5.0 is rejected by its engines, so the Douyin settings entry would not appear).
 - Optional: QQ Open Platform bot AppID / AppSecret for the QQ channel.
 
 ## Install
 
-1. Unzip `dsh-arc-fishperson-2.2.1.zip` to get `dsh-arc-fishperson/`.
+1. Unzip `dsh-arc-fishperson-2.3.0.zip` to get `dsh-arc-fishperson/`.
 2. In DSH plugin manager, install that directory (`install_bundle`).
 3. Install Digital Hub 1.0.5+, Arc Bridge 0.2.0+ and `dsh-douyin-browser-local` 1.5.2+; restart DSH.
 4. Settings should show: Digital Hub / 数字中枢, Arc Bridge / 互通桥, Arc Chat / 通用聊天插件, and Douyin / 刷抖音.
@@ -40,3 +40,10 @@ Connects the persona card and shared memory to **XINHU Digital Hub / ArcDream Br
 
 - Config lives in `$DSH_HOME/xinhu-persona/settings.json`; upgrades do not overwrite it.
 - This is an independent third-party project; not affiliated with the upstream author, DeepSeek, ByteDance or Tencent.
+
+## Open source & benchmark (self-test)
+
+- **MIT open source**: https://github.com/499596849-jpg/dsh-arc-fishperson
+- **Memory benchmark (Chinese Companion Memory Benchmark 2.2, sealed split, self-test — not official)**: overall **S 45.4**, **7th of 15** (14 contest systems + this self-test). Short chat S 34.93 (A 37.12) / long chat S 38.69 (A 40.86) / natural-use memory S 54.00 (A 49.79; recall 31.9%, restraint 93.5%, fabrication 1.9%). Reference: 545 / 714 (76.3%) on the 1.0 six-persona set, roughly 14th of 33.
+- The test used a standalone adapter built on the same shared-memory ideas (BM25 recall + last 6 turns + correction synonyms + memory prompt), wired to `deepseek-flash` through a local metering gateway (temp 0, thinking off, official judge prompt); official C_ref and scoring formula. Details and limitations: [docs/benchmark-2.2.md](docs/benchmark-2.2.md).
+
