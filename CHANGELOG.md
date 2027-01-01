@@ -1,5 +1,14 @@
 # 更新记录
 
+## 2.3.0（2027-01-01）
+
+适配 DSH 0.4（已在 0.4.0-rc.2 实测）。
+
+- `engines.dsh` 放宽到 `>=0.2.0-rc.2 <0.5.0-0`；DSH 0.4 不再把插件判为不兼容停用。
+- 设置页语言注册改用 `ctx.effect(() => ctx.locale.register(NS, 'zh' / 'en', ...))`，DSH 0.4 下「通用聊天插件 / Arc Chat」中英切换正常。
+- 版本号 2.3.0；功能、工具、配置结构不变，升级无需迁移数据；其余同 2.2.1。
+- 文档补充：开源（MIT，GitHub `dsh-arc-fishperson`）与记忆评测自测成绩（见 README「开源与评测」与 `docs/benchmark-2.2.md`）。
+
 ## 2.2.1（2026-12-21）
 
 - 修复 `persona_status` 偶发显示「Hub 不可达」：`/api/bridge/status` 首次查询工作区统计较慢（0.5-2s），原 900ms 超时太短；现 4s 超时并在失败时回退 `/api/status`，同时从 Hub 状态读取共用记忆路径。配合数字中枢 1.0.5（索引优化后 /api/bridge/status 约 0.6s）。
