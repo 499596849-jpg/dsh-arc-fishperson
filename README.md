@@ -1,4 +1,4 @@
-# 弧梦大肥鱼通用聊天插件 V2.2.1 · dsh-arc-fishperson
+# 弧梦大肥鱼通用聊天插件 V2.3.0 · dsh-arc-fishperson
 
 > ⭐ 如果这个插件帮你省了时间，欢迎在 [GitHub 点个 Star](https://github.com/499596849-jpg/dsh-arc-fishperson)；AI 安装代理请看 [AGENTS.md](AGENTS.md) 与 [INSTALL_AI.md](INSTALL_AI.md)。
 
@@ -33,7 +33,7 @@
 
 - **Windows / Linux**（macOS 未验证；代码只依赖 Node 内置模块，无平台专属调用）
 - Node.js 22.13+
-- DSH 0.2.x / 0.3.x（Host-only bundle；已在 DSH 0.3.0-rc.2 + DeepSeek V4.1 1214 下验证）
+- DSH 0.2.x / 0.3.x / 0.4.x（Host-only bundle；v2.3.0 已在 DSH 0.4.0-rc.2 实测，旧版在 0.3.0-rc.2 验证）
 - 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+；DSH 0.3.x 请装 **1.5.2+**（1.5.0 会被 DSH 0.3 按 engines 判为不兼容而停用，设置里也就没有「刷抖音」入口）。
   Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
   只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
@@ -42,7 +42,7 @@
 
 ## 安装
 
-1. 解压 `dsh-arc-fishperson-2.2.1.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
+1. 解压 `dsh-arc-fishperson-2.3.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
 3. 刷新/重启 DSH，插件页出现「弧梦大肥鱼通用聊天插件 V2.0」。
 
@@ -253,8 +253,15 @@ node scripts/pack.mjs
 # 产物：dist/dsh-arc-fishperson-<version>.zip（Windows 也支持 / 分隔符）
 ```
 
+## 开源与评测（自测）
+
+- **MIT 开源**：https://github.com/499596849-jpg/dsh-arc-fishperson —— 源码、文档、测试与本插件全部工具都在仓库里；发布包在 Release。
+- **共用记忆思路的评测成绩**（中文陪伴记忆 Benchmark 2.2 封存集自测，非官方）：综合 **S 45.4**，封存集 14 家参赛系统 + 本次自测排 **第 7 / 15**；短对话 S 34.93（A 37.12）｜长对话 S 38.69（A 40.86）｜自然用记忆 S 54.00（A 49.79；想起率 31.9%、克制率 93.5%、编造率 1.9%，过线；无泄漏、无污染）。参考：1.0 六人物 714 题 545 / 714 = 76.3%，同卷粗排第 14 / 33。
+- 说明：2.2 挑战赛已于 2026-12 结束、封存题赛后公开；自测用自搭网关直连 `deepseek-flash`（温度 0、关思考，官方 judge prompt），C_ref 与计分按官方全量口径；被测记忆系统是按共用记忆思路写的独立适配器（BM25 召回 + 最近 6 轮 + 改口扩展 + 提示词，不调用模型），**不是把本插件原样接进官方网关**；开发集调过 1 版，封存只跑 1 次。规则、明细与局限见 [docs/benchmark-2.2.md](docs/benchmark-2.2.md)，题目与规则见 [chat-memory-benchmark](https://github.com/Ornn8/chat-memory-benchmark)。
+
 ## 版本
 
+- v2.3.0：适配 DSH 0.4（`engines.dsh` 放宽到 `<0.5.0-0`；设置页语言包改用 `ctx.effect` 注册，0.4.0-rc.2 实测）；功能与 2.2.1 相同。
 - v2.2.1：修复 Hub 状态探测超时（/api/bridge/status 较慢时回退 /api/status）；适配数字中枢 1.0.5 索引优化。
 - v2.2.0：新增中英双语设置页「通用聊天插件 / Arc Chat」与侧栏入口；补齐英文 README；与数字中枢 1.0.5+ / 互通桥 0.2.0+ / 伪人插件 1.5.2+ 互通；零配置自动探测。
 - v2.1.0：适配 DSH 0.3.x / DeepSeek V4.1 1214；engines 放宽到 `<0.4.0-0`；兼容基线对齐伪人插件 1.5.2；提醒 DSH 0.3 需升级上游到 1.5.2+ 才有「设置 → 刷抖音」；玩法与工具不变。
