@@ -1,8 +1,8 @@
 {
   "name": "dsh-arc-fishperson",
-  "version": "2.2.1",
+  "version": "2.3.0",
   "type": "module",
-  "description": "弧梦大肥鱼通用聊天插件 V2.2：DSH 0.3 / DeepSeek V4.1 1214 兼容；人格与记忆契约、运行看门狗、QQ 官方 QQbot 通道，兼容 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇；内置中英双语设置页，零配置自动探测。非官方出品，致谢原作者。",
+  "description": "弧梦大肥鱼通用聊天插件 V2.3：DSH 0.4 兼容；人格与记忆契约、运行看门狗、QQ 官方 QQbot 通道，兼容 XINHU 数字中枢 / 弧梦互通桥 / 弧梦小镇；内置中英双语设置页，零配置自动探测。非官方出品，致谢原作者。",
   "license": "MIT",
   "author": "XINHU 新弧（南京新弧艺术）",
   "homepage": "https://github.com/499596849-jpg/dsh-arc-fishperson",
@@ -60,7 +60,7 @@
   },
   "engines": {
     "node": ">=22.13",
-    "dsh": ">=0.2.0-rc.2 <0.4.0-0"
+    "dsh": ">=0.2.0-rc.2 <0.5.0-0"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",
