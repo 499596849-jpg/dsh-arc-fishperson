@@ -55,6 +55,8 @@ window.__ModuleLoader__.load({
     return {
       inject: ['slots', 'locale'],
       apply(ctx) {
+        ctx.effect(function () { return ctx.locale.register(NS, 'zh', ZH) })
+        ctx.effect(function () { return ctx.locale.register(NS, 'en', EN) })
         SettingsPanel.translate = ctx.locale.bind(NS)
         ctx.slots.inject('settings.section', function () {
           return ctx.slots.register({ name: 'settings.section', id: 'arc-fishperson', order: 22, label: function () { return SettingsPanel.translate('settings.label') } }, SettingsPanel)
