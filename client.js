@@ -12,8 +12,8 @@ window.__ModuleLoader__.load({
       'settings.openHub': '打开数字中枢',
       'settings.openMemory': '打开记忆区',
       'settings.tools': '工具：persona_status / persona_recall / persona_remember / persona_health / persona_config / qqbot_status / qqbot_allow / qqbot_control。',
-      'settings.tip': '先跑 persona_health 看 14 项自检；刷抖音入口由伪人插件 1.5.2+ 提供，会和本页并排显示在设置里。',
-      'settings.pair': '配套：数字中枢 1.0.5+、互通桥 0.2.0+、伪人插件 1.5.2+（DSH 0.3）。'
+      'settings.tip': '先跑 persona_health 看 14 项自检；刷抖音入口由伪人插件 1.5.5+ 提供，会和本页并排显示在设置里。',
+      'settings.pair': '配套：数字中枢 1.0.5+、互通桥 0.2.0+、伪人插件 1.5.5+（DSH 0.3）。'
     }
     const EN = {
       'settings.label': 'Arc Chat',
@@ -22,8 +22,8 @@ window.__ModuleLoader__.load({
       'settings.openHub': 'Open Digital Hub',
       'settings.openMemory': 'Open memory',
       'settings.tools': 'Tools: persona_status / persona_recall / persona_remember / persona_health / persona_config / qqbot_status / qqbot_allow / qqbot_control.',
-      'settings.tip': 'Run persona_health to see the 14 checks. The Douyin settings entry comes from the persona plugin 1.5.2+ and appears next to this page.',
-      'settings.pair': 'Works with Digital Hub 1.0.5+, Arc Bridge 0.2.0+ and persona plugin 1.5.2+ (DSH 0.3).'
+      'settings.tip': 'Run persona_health to see the 14 checks. The Douyin settings entry comes from the persona plugin 1.5.5+ and appears next to this page.',
+      'settings.pair': 'Works with Digital Hub 1.0.5+, Arc Bridge 0.2.0+ and persona plugin 1.5.5+ (DSH 0.3).'
     }
     function openHub(mode) { try { window.open(HUB_BASE + '#' + (mode || ''), '_blank', 'noopener,noreferrer') } catch (error) {} }
     function ChatIcon({ size = 20, active = false }) {
