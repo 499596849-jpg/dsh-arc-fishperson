@@ -22,7 +22,7 @@ Connects the persona card and shared memory to **XINHU Digital Hub / ArcDream Br
 
 - Windows / Linux (macOS untested); Node.js 22.13+.
 - DSH 0.2.x / 0.3.x / 0.4.x (v2.3.0 verified on DSH 0.4.0-rc.2).
-- Optional: `dsh-douyin-browser-local` 1.4.4+; on DSH 0.3 install **1.5.2+** (1.5.0 is rejected by its engines, so the Douyin settings entry would not appear).
+- Optional: `dsh-douyin-browser-local` 1.4.4+; latest **1.5.4** (2026-12-28, fixes DSH 0.4.0-rc.1 skipping the plugin by engines); on DSH 0.3 install **1.5.2+** (1.5.0 is rejected by its engines, so the Douyin settings entry would not appear).
 - Optional: QQ Open Platform bot AppID / AppSecret for the QQ channel.
 
 ## Install
