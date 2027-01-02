@@ -1,4 +1,4 @@
-# ArcDream Dafeiyu General Chat Plugin V2.3.0 · dsh-arc-fishperson
+# ArcDream Dafeiyu General Chat Plugin V2.3.1 · dsh-arc-fishperson
 
 > ⭐ If this plugin saved you time, consider giving it a [GitHub Star](https://github.com/499596849-jpg/dsh-arc-fishperson). AI installation agents: see [AGENTS.md](AGENTS.md) and [INSTALL_AI.md](INSTALL_AI.md).
 
@@ -21,13 +21,13 @@ Connects the persona card and shared memory to **XINHU Digital Hub / ArcDream Br
 ## Requirements
 
 - Windows / Linux (macOS untested); Node.js 22.13+.
-- DSH 0.2.x / 0.3.x / 0.4.x (v2.3.0 verified on DSH 0.4.0-rc.2).
+- DSH 0.2.x / 0.3.x / 0.4.x (v2.3.1 verified on DSH 0.4.0-rc.2).
 - Optional: `dsh-douyin-browser-local` 1.4.4+; latest **1.5.4** (2026-12-28, fixes DSH 0.4.0-rc.1 skipping the plugin by engines); on DSH 0.3 install **1.5.2+** (1.5.0 is rejected by its engines, so the Douyin settings entry would not appear).
 - Optional: QQ Open Platform bot AppID / AppSecret for the QQ channel.
 
 ## Install
 
-1. Unzip `dsh-arc-fishperson-2.3.0.zip` to get `dsh-arc-fishperson/`.
+1. Unzip `dsh-arc-fishperson-2.3.1.zip` to get `dsh-arc-fishperson/`.
 2. In DSH plugin manager, install that directory (`install_bundle`).
 3. Install Digital Hub 1.0.5+, Arc Bridge 0.2.0+ and `dsh-douyin-browser-local` 1.5.2+; restart DSH.
 4. Settings should show: Digital Hub / 数字中枢, Arc Bridge / 互通桥, Arc Chat / 通用聊天插件, and Douyin / 刷抖音.
