@@ -1,4 +1,4 @@
-# 弧梦大肥鱼通用聊天插件 V2.3.0 · dsh-arc-fishperson
+# 弧梦大肥鱼通用聊天插件 V2.3.1 · dsh-arc-fishperson
 
 > ⭐ 如果这个插件帮你省了时间，欢迎在 [GitHub 点个 Star](https://github.com/499596849-jpg/dsh-arc-fishperson)；AI 安装代理请看 [AGENTS.md](AGENTS.md) 与 [INSTALL_AI.md](INSTALL_AI.md)。
 
@@ -33,7 +33,7 @@
 
 - **Windows / Linux**（macOS 未验证；代码只依赖 Node 内置模块，无平台专属调用）
 - Node.js 22.13+
-- DSH 0.2.x / 0.3.x / 0.4.x（Host-only bundle；v2.3.0 已在 DSH 0.4.0-rc.2 实测，旧版在 0.3.0-rc.2 验证）
+- DSH 0.2.x / 0.3.x / 0.4.x（Host-only bundle；v2.3.1 已在 DSH 0.4.0-rc.2 实测，旧版在 0.3.0-rc.2 验证）
 - 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+；当前最新 **1.5.4**（2026-12-28，修复 DSH 0.4.0-rc.1 因 engines 版本声明跳过插件的问题）；DSH 0.3.x 请装 **1.5.2+**（1.5.0 会被 DSH 0.3 按 engines 判为不兼容而停用，设置里也就没有「刷抖音」入口）。
   Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
   只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
@@ -42,7 +42,7 @@
 
 ## 安装
 
-1. 解压 `dsh-arc-fishperson-2.3.0.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
+1. 解压 `dsh-arc-fishperson-2.3.1.zip`，得到内层 `dsh-arc-fishperson/` 目录（不要指向 zip 本身）。
 2. DSH 插件管理：`plugin_manager: install_bundle  target = <解压后的 dsh-arc-fishperson 目录绝对路径>`。
 3. 刷新/重启 DSH，插件页出现「弧梦大肥鱼通用聊天插件 V2.0」。
 
@@ -261,6 +261,7 @@ node scripts/pack.mjs
 
 ## 版本
 
+- v2.3.1：DSH 0.4.0-rc.2 兼容性复核（97 项测试通过）；对伪人插件的实测基线更新为 1.5.5（小镇 RC.2 兼容包，基于作者 1.5.4）；功能不变。
 - v2.3.0：适配 DSH 0.4（`engines.dsh` 放宽到 `<0.5.0-0`；设置页语言包改用 `ctx.effect` 注册，0.4.0-rc.2 实测）；功能与 2.2.1 相同。
 - v2.2.1：修复 Hub 状态探测超时（/api/bridge/status 较慢时回退 /api/status）；适配数字中枢 1.0.5 索引优化。
 - v2.2.0：新增中英双语设置页「通用聊天插件 / Arc Chat」与侧栏入口；补齐英文 README；与数字中枢 1.0.5+ / 互通桥 0.2.0+ / 伪人插件 1.5.2+ 互通；零配置自动探测。
