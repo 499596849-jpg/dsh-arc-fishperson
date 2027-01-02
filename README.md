@@ -34,7 +34,7 @@
 - **Windows / Linux**（macOS 未验证；代码只依赖 Node 内置模块，无平台专属调用）
 - Node.js 22.13+
 - DSH 0.2.x / 0.3.x / 0.4.x（Host-only bundle；v2.3.0 已在 DSH 0.4.0-rc.2 实测，旧版在 0.3.0-rc.2 验证）
-- 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+；DSH 0.3.x 请装 **1.5.2+**（1.5.0 会被 DSH 0.3 按 engines 判为不兼容而停用，设置里也就没有「刷抖音」入口）。
+- 可选：伪人插件 `dsh-douyin-browser-local` 1.4.4+；当前最新 **1.5.4**（2026-12-28，修复 DSH 0.4.0-rc.1 因 engines 版本声明跳过插件的问题）；DSH 0.3.x 请装 **1.5.2+**（1.5.0 会被 DSH 0.3 按 engines 判为不兼容而停用，设置里也就没有「刷抖音」入口）。
   Linux 上不装它也能用：QQ 官方通道、记忆契约、中枢 / 互通桥 / 小镇互通都正常，
   只是没有抖音侧的观看/兴趣数据（看门狗会提示「还没安装过伪人插件」）。
   Linux 上想连抖音侧：见 [Linux 部署指南](docs/LINUX.md)，用 `scripts/linux-adapter.mjs`
